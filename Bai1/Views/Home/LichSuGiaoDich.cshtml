@@ -1,0 +1,50 @@
+﻿@model Bai1.ViewModels.SanPham_Loai_ViewModel
+@{
+    ViewBag.Title = "Lịch sử giao dịch";
+}
+
+<h2>Lịch sử giao dịch</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã hóa đơn</th>
+                <th>Ngày lập</th>
+                <th>Đơn giá</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hd in Model.hoaDons)
+            {
+                <tr>
+                    <td>@hd.MaHoaDon</td>
+                    <td>@hd.NgayTao.ToString("dd/MM/yyyy")</td>
+                    
+                    <td>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Mã SP</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ct in hd.ChiTietHoaDon)
+                                {
+                                    <tr>
+                                        <td>@ct.MaSP</td>
+                                        <td>@ct.SoLuong</td>
+                                        <td>@ct.Gia.ToString("C")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p>Bạn chưa có giao dịch nào.</p>
